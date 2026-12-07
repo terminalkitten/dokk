@@ -59,7 +59,7 @@ dokk serve --port 8001 --search
 `--root PATH`
 : The site folder. Default: the current folder.
 
-Draft pages are included, and the base path from `site_url` is ignored, so links work on
+`serve` includes draft pages and ignores the base path from `site_url`, so links work on
 `localhost`. A build error shows in the browser and clears on the next good save.
 
 :::caution
@@ -89,7 +89,7 @@ dokk check
 ## dokk build
 
 Builds the production site into `out_dir` (default `.dokk/build/`), with the search index when the
-search extra is installed. Broken links are printed as warnings.
+search extra is installed. It prints broken links as warnings.
 
 ```sh title="Terminal"
 dokk build --drafts
@@ -101,7 +101,7 @@ dokk build --drafts
 
 `-v`, `--verbose`
 
-: Log each build step when it starts and how long it took, to find what makes a build slow:
+: Log each build step when it starts and how long it took. Use it to find what makes a build slow:
 
   ```text
   19:36:12.582 markdown (44 pages) ...
@@ -115,15 +115,15 @@ dokk build --drafts
 : The site folder. Default: the current folder.
 
 Builds are deterministic: the same input gives byte-identical output. When `site_url` has no path,
-you can look at a build locally with `python -m http.server 8000 -d .dokk/build`. With a path,
-such as GitHub Pages' `/my-docs/`, links only work once deployed; use `dokk serve` locally.
+preview a build locally with `python -m http.server 8000 -d .dokk/build`. With a path, such as
+GitHub Pages' `/my-docs/`, links work only after you deploy. Use `dokk serve` locally.
 
 ## dokk format
 
 Formats every page in the content folder with [mdformat](https://github.com/hukkin/mdformat), so
-lists, tables and spacing look the same everywhere. It knows dokk's Markdown: front matter,
-components, tables, footnotes and definition lists are kept intact, and the lines in `:::env` and
-`:::bench` stay exactly as written.
+lists, tables and spacing look the same everywhere. It understands dokk's Markdown. It keeps
+front matter, components, tables, footnotes and definition lists intact, and leaves the lines in
+`:::env` and `:::bench` exactly as written.
 
 ```sh title="Terminal"
 pip install "dokk[format]"

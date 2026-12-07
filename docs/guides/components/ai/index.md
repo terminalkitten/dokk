@@ -5,8 +5,8 @@ sidebar:
   order: 12
 ---
 
-Components for documenting AI apps and libraries. Like every dokk component they are static HTML,
-built from Markdown; the chat and trace follow the look of shadcn's
+Components for documenting AI apps and libraries. Like every dokk component, they are static HTML
+built from Markdown. The chat and trace follow the look of shadcn's
 [AI Elements](https://ui.shadcn.com/docs/ai-elements).
 
 ::::cards

@@ -5,9 +5,9 @@ sidebar:
   order: 5
 ---
 
-`::::chat` holds the turns of a conversation: `:::system`, `:::user` and `:::assistant`. The
-person's turns are bubbles on the right, the replies plain text next to an avatar, the way chat
-apps and shadcn's [AI Elements](https://ui.shadcn.com/docs/ai-elements) show them.
+`::::chat` holds the turns of a conversation: `:::system`, `:::user` and `:::assistant`. User
+turns are bubbles on the right. Assistant replies are plain text next to an avatar, as in chat
+apps and shadcn's [AI Elements](https://ui.shadcn.com/docs/ai-elements).
 
 ````md
 ::::chat[Support bot]

@@ -80,8 +80,8 @@ Stop `tidy watch` with :kbd[Ctrl+C]. It finishes the move it is busy with first.
 
 ## Configuration
 
-tidy reads `tidy.toml` from the folder it sorts, then from your config folder. A file in the
-folder wins.
+tidy reads `tidy.toml` from the folder it sorts, then from your config folder. If both exist,
+the file in the folder takes precedence.
 
 :::filetree
 - \~/.config/tidy/

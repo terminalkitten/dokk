@@ -48,7 +48,7 @@ Rewrite this for a reader who is not a developer. Keep it under {{ words }} word
 
 ## For our own app
 
-Prompts for the support bot; they only work in our app, so they have no Open links.
+Prompts for the support bot. They only work in our app, so they have no Open links.
 
 :::prompt[Support bot]{role="system" model="claude-sonnet" open="false"}
 You answer questions about our product, using the help center articles you are given. Be brief

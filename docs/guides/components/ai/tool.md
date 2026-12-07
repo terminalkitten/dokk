@@ -7,7 +7,7 @@ sidebar:
 
 `:::tool` documents a tool or function that a model can call. Paste its definition as a \`\`\`json
 block: an OpenAI tool, an Anthropic tool or a bare JSON schema. dokk shows the parameters as a
-table and keeps the JSON, collapsed, under it.
+table, with the JSON collapsed under it.
 
 ````md
 :::tool
@@ -45,6 +45,6 @@ table and keeps the JSON, collapsed, under it.
 ```
 :::
 
-The name and description come from the JSON; for a bare schema, write the name as the title,
+The name and description come from the JSON. For a bare schema, write the name as the title:
 `:::tool[get_weather]`. Other Markdown in the body shows above the table. Invalid JSON fails the
 build with the line number.

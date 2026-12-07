@@ -49,10 +49,10 @@ files and folders and they show up in the sidebar.
 ## Why dokk
 
 - **One install, nothing to assemble.** Search, dark mode, a sidebar, code highlighting and
-  components work out of the box; no theme or plugins to pick.
-- **Plain Markdown.** Your docs stay readable on GitHub and in any editor; components are short
+  components come built in. You don't pick a theme or plugins.
+- **Plain Markdown.** Your docs stay readable on GitHub and in any editor. Components are short
   `:::note` blocks, not HTML.
-- **Fast.** A thousand pages build in about a second and a half; `dokk serve` rebuilds on every save.
+- **Fast.** A thousand pages build in about a second and a half. `dokk serve` rebuilds on every save.
 - **Static and private.** Plain HTML with every asset bundled: no CDN, no tracking, no server.
 
 ## What you get
@@ -61,7 +61,7 @@ files and folders and they show up in the sidebar.
 - Markdown with tables, footnotes, task lists, definition lists and heading anchors.
 - Components as Markdown directives: callouts, tabs, cards, steps, file trees, badges and more.
 - Code highlighting at build time, in light and dark.
-- Full-text search with [Pagefind](https://pagefind.app), fully static.
+- Full-text search with [Pagefind](https://pagefind.app), built as static files.
 - Eight [Basecoat](https://basecoatui.com) styles and the shadcn/ui colors, vendored: no CDN, no
   third-party requests.
 - `dokk serve` with live reload, `dokk check` for broken links and anchors, and `dokk format`
@@ -98,10 +98,10 @@ The repo has two sites. Without `--root`, dokk uses the current folder.
 | Site | What it is | Serve it with |
 |---|---|---|
 | `docs/` | dokk's own documentation | `dokk serve --port 8001 --search` |
-| `examples/basic/` | Acme Widgets, a fictional site that uses every feature and component; the fixture for the tests | `dokk serve --root examples/basic --port 8002 --search` |
+| `examples/basic/` | Acme Widgets, a fictional site that uses every feature and component. The tests use it as their fixture | `dokk serve --root examples/basic --port 8002 --search` |
 
 `dokk serve` rebuilds on every change and reloads the browser. It includes draft pages and
-ignores the base path; `--search` also rebuilds the search index.
+ignores the base path. With `--search` it also rebuilds the search index.
 
 To look at a production build instead:
 
@@ -112,12 +112,12 @@ python -m http.server 8002 -d examples/basic/.dokk/build
 
 ### Releasing
 
-The version comes from the git tag (hatch-vcs); there is nothing to bump. Push a tag such as
+The version comes from the git tag (hatch-vcs). There is nothing to bump. Push a tag such as
 `v0.0.2` and `.github/workflows/release.yml` builds the wheel and sdist and tests the wheel. Once
 the `pypi` environment is approved, it publishes to PyPI and creates the GitHub release. CI tests
 Linux, macOS and Windows on every push.
 
 ### Vendored assets
 
-Basecoat and the shadcn/ui color themes are vendored; see `VENDORED.md`. Update them with
+Basecoat and the shadcn/ui color themes are vendored. See `VENDORED.md`. Update them with
 `python scripts/vendor_basecoat.py` and `python scripts/vendor_shadcn_themes.py`.

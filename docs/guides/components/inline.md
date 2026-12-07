@@ -9,8 +9,7 @@ These work inside any text, including headings, lists and tables.
 
 ## Badges
 
-Inline, inside any text: `:badge[Text]`, with an optional `variant`: `default`, `secondary`,
-`outline` or `danger`.
+Write `:badge[Text]`. The optional `variant` is `default`, `secondary`, `outline` or `danger`.
 
 ```md
 Search :badge[New] works offline :badge[Beta]{variant="secondary"}.

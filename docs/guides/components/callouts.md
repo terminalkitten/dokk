@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Four types: `note`, `tip`, `caution` and `danger`. A `[title]` replaces the default one.
+Callouts come in four types: `note`, `tip`, `caution` and `danger`. A `[title]` replaces the default title.
 
 ```md
 :::note

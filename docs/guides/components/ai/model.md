@@ -6,7 +6,7 @@ sidebar:
 ---
 
 `:::model[Name]` shows an AI model with its provider, API name, prices and limits. Every
-attribute is optional, the body is a description in Markdown. Use a one-line `::model[Name]{...}`
+attribute is optional. The body is a description in Markdown. Use a one-line `::model[Name]{...}`
 without a description.
 
 ```md
@@ -48,7 +48,7 @@ Without a description, as one line:
   `caching`. Other words are shown without one.
 
 `icon`
-: A vendor logo instead of the robot icon, see [Logos](#logos) below.
+: A vendor logo instead of the robot icon. See [Logos](#logos) below.
 
 `src`, `href`
 : A logo image instead of the robot icon, and a link to the model's docs. Both are relative to
@@ -68,14 +68,15 @@ Without a description, as one line:
 
 ::model[GPT]{provider="OpenAI" icon="openai" features="text vision tools"}
 
-The logos are inline SVG in `partials/logos.html.jinja`, so a page only carries the ones it shows,
-and they take the text color in light and dark mode. An unknown name fails the build with the
-list above. They come from [Simple Icons](https://simpleicons.org) (CC0) and, for OpenAI,
-[LobeHub Icons](https://lobehub.com/icons) (MIT); the logos are trademarks of their owners.
+The logos are inline SVG in `partials/logos.html.jinja`, so a page only carries the ones it shows.
+They take the text color in light and dark mode. An unknown name fails the build with the list
+above. The logos come from [Simple Icons](https://simpleicons.org) (CC0) and, for OpenAI,
+[LobeHub Icons](https://lobehub.com/icons) (MIT). They are trademarks of their owners.
 
-Missing a vendor? Paste its 24×24 SVG paths into that file: as a pull request to dokk, or in your
-own copy at `templates/partials/logos.html.jinja`, which replaces the built-in one.
+To add a vendor, paste its 24×24 SVG paths into that file. Send the change as a pull request to
+dokk, or put it in your own copy at `templates/partials/logos.html.jinja`, which replaces the
+built-in one.
 
 :::note
-The card shows what you write: builds never fetch prices, so update them when the provider does.
+The card shows what you write. Builds never fetch prices, so update them when the provider does.
 :::

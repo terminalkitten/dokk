@@ -6,8 +6,8 @@ sidebar:
 ---
 
 Components are written as directives: a fence of colons, a name, an optional `[title]` and
-optional `{key="value"}` attributes. They become static HTML at build time, with no JavaScript
-needed to show them.
+optional `{key="value"}` attributes. dokk renders them to static HTML at build time, so they need
+no JavaScript to show.
 
 ```md
 :::note[A title]

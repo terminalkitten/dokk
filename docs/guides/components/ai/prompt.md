@@ -6,7 +6,7 @@ sidebar:
 ---
 
 `:::prompt[Title]` shows a prompt with a **Copy** button and **Open in Claude** and **Open in
-ChatGPT** links that start a chat with it. The body is Markdown; Copy and the links use it as written, Markdown included.
+ChatGPT** links that start a chat with it. The body is Markdown. Copy and the links send it as written, Markdown included.
 
 ```md
 :::prompt[Review a pull request]{role="system" model="any"}
@@ -28,8 +28,8 @@ You are a careful reviewer. For the diff below:
 
 ## Variables
 
-`{{ name }}` in the prompt becomes a field above the buttons. What the reader types fills it in on
-the page, and in what Copy and the Open links send.
+`{{ name }}` in the prompt becomes a field above the buttons. What the reader types replaces the
+variable on the page and in the text that Copy and the Open links send.
 
 ```md
 :::prompt[Explain an error]{role="user"}
@@ -55,4 +55,4 @@ Explain this {{ language }} error and how to fix it:
   sense in your own app.
 
 The buttons need JavaScript and are hidden without it; the prompt itself is plain HTML.
-Long prompts may be too long for a link: Copy always works.
+A long prompt may not fit in a link. Copy always works.

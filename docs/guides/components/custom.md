@@ -6,7 +6,7 @@ sidebar:
 ---
 
 Add a template to your site's `templates/components/` folder and its file name becomes a
-directive. `templates/components/note-box.html.jinja` is used as `:::note-box` or `::note-box`.
+directive. For example, `templates/components/note-box.html.jinja` adds `:::note-box` and `::note-box`.
 
 :::filetree
 - dokk.toml
@@ -22,17 +22,17 @@ The template gets the same values as the built-in components:
 : The text in `[...]`.
 
 `directive.attrs`
-: The `{key="value"}` attributes. Relative `href` and `src` values are already rewritten to site
-  URLs, and missing targets are reported as broken links.
+: The `{key="value"}` attributes. dokk has already rewritten relative `href` and `src` values to
+  site URLs and reported missing targets as broken links.
 
 `body`
-: The rendered Markdown inside a `:::` block; empty for a one-line `::` directive.
+: The rendered Markdown inside a `:::` block. It is empty for a one-line `::` directive.
 
 `id`
 : An id that is unique on the page, such as `dk-note-box-1`. Use it for scripts and labels.
 
 Templates also have `url()`, `asset()` and `site`. A template that reads a missing attribute fails
-the build, so use `directive.attrs.get("key", "default")` for optional ones.
+the build. Use `directive.attrs.get("key", "default")` for optional attributes.
 
 ```jinja title="templates/components/note-box.html.jinja"
 <aside class="card" id="{{ id }}">
@@ -51,6 +51,6 @@ A template with the name of a built-in component, such as `tabs`, replaces it. A
 directive name still fails the build, with the file and line.
 
 :::tip
-The [Theme showcase](../themes/showcase.md) is a custom component of these docs: a template with its
+The [Theme showcase](../themes/showcase.md) is a custom component of these docs. Its template has its
 own `<style>` and `<script>`. See `templates/components/themepicker.html.jinja` in the repository.
 :::

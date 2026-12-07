@@ -66,22 +66,22 @@ See [installation](../getting-started/index.md#install).
 ![Diagram](img/diagram.png)
 ```
 
-Files next to your Markdown (images, PDFs, …) are copied to the site. Files in `public/` are copied to
-the site root, for example `favicon.svg` or `CNAME`.
+dokk copies files next to your Markdown, such as images and PDFs, to the site. It copies files in
+`public/` to the site root, for example `favicon.svg` or `CNAME`.
 
-A `public/logo.svg` (or `logo.png`) is shown next to the site title. Add `public/logo-dark.svg` for a
+dokk shows a `public/logo.svg` (or `logo.png`) next to the site title. Add `public/logo-dark.svg` for a
 version that suits dark mode. A `favicon.svg` can follow the browser's theme with a
 `@media (prefers-color-scheme: dark)` rule inside the SVG.
 
 :::caution
-Links written as raw HTML (`<a href>`, `<img src>`) are not rewritten. Use Markdown syntax.
+dokk does not rewrite links written as raw HTML (`<a href>`, `<img src>`). Use Markdown syntax.
 :::
 
 ## Markdown features
 
 Tables, ~~strikethrough~~, footnotes[^1], task lists, definition lists, heading anchors and
-attributes like `{#id .class}` all work. A heading can set its own anchor, as MkDocs writes it:
-`## Install { #setup }` links as `#setup`. Code blocks are highlighted at build time:
+attributes like `{#id .class}` all work. A heading can set its own anchor with the MkDocs syntax:
+`## Install { #setup }` links as `#setup`. dokk highlights code blocks at build time:
 
 ```python
 def hello(name: str) -> str:
@@ -102,7 +102,7 @@ def hello(name: str) -> str:
     return f"Hello, {name}!"
 ```
 
-Definition lists put a term on one line and `: ` with its description below. They are handy for
+Definition lists put a term on one line and `: ` with its description below. Use them for
 options and glossaries:
 
 ```md

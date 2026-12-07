@@ -27,13 +27,13 @@ def slugify(text: str, *, separator: str = "-", max_length: int | None = None,
             lowercase: bool = True, stopwords: Iterable[str] = ()) -> str
 ```
 
-Turn any text into a slug: accents are removed, everything that is not a letter or digit becomes
-the separator, and repeated separators collapse into one.
+Turn any text into a slug. `slugify` removes accents, replaces everything that is not a letter or
+digit with the separator, and collapses repeated separators into one.
 
 | Parameter    | Type            | Default  | Description                                         |
 | ------------ | --------------- | -------- | --------------------------------------------------- |
 | `text`       | `str`           | required | The text to convert.                                |
-| `separator`  | `str`           | `"-"`    | Put between words.                                  |
+| `separator`  | `str`           | `"-"`    | The string between words.                           |
 | `max_length` | `int \| None`   | `None`   | Cut the slug at a word boundary, at most this long. |
 | `lowercase`  | `bool`          | `True`   | Lowercase the result.                               |
 | `stopwords`  | `Iterable[str]` | `()`     | Words to leave out, such as `{"a", "the"}`.         |
@@ -67,7 +67,7 @@ unique_slug("Hello", taken)  # "hello-3"
 class Slugifier(separator: str = "-", **options)
 ```
 
-Keep a set of options to reuse; calling the object slugifies.
+Keep a set of options to reuse. Call the object to slugify text.
 
 ```python
 slug = Slugifier(separator="_", max_length=40)
@@ -85,6 +85,6 @@ slug("Hello World")  # "hello_world"
 ## Deprecated
 
 :::caution[Removed in 3.0]
-`slugkit.make_slug()` still works but warns. Use [`slugify`](#slugify): it takes the same
-arguments, except `sep`, now called `separator`.
+`slugkit.make_slug()` still works but warns. Use [`slugify`](#slugify) instead. It takes
+the same arguments, except that `sep` is now called `separator`.
 :::

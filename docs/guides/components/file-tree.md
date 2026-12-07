@@ -5,9 +5,9 @@ sidebar:
   order: 6
 ---
 
-A bulleted list inside `:::filetree`. A nested list or a trailing `/` makes a folder, `**bold**`
-highlights an entry, text after the name is a comment, and `…` is a placeholder. Use backticks
-for names with spaces or underscores.
+Write a bulleted list inside `:::filetree`. A nested list or a trailing `/` makes a folder.
+`**bold**` highlights an entry. Text after the name is a comment, and `…` is a placeholder. Use
+backticks for names with spaces or underscores.
 
 ```md
 :::filetree

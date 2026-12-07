@@ -30,4 +30,4 @@ Search Console, create `templates/partials/head.html.jinja`:
 ```
 
 In templates, build internal URLs with `url('/some/route/')` and asset URLs with `asset('dokk.css')`,
-so the base path is always right.
+so they include the base path.

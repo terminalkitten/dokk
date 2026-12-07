@@ -73,7 +73,7 @@ Without `SECRET_KEY` anyone can sign in as anyone. Generate one with
 
 :::steps
 1. Create the first admin: `ledgerly createadmin`.
-2. Put a reverse proxy with HTTPS in front, such as Caddy or nginx.
+2. Put a reverse proxy with HTTPS, such as Caddy or nginx, in front of the app.
 3. Back up the database every night, and try a restore once.
 4. Subscribe to the release feed to hear about security fixes.
 :::
@@ -89,7 +89,7 @@ The domain you visit is not in `ALLOWED_HOSTS`. Add it, comma separated, and res
 :::
 
 :::details[Upgrading from 2.x]
-Back up first, then pull the new image and run `ledgerly migrate`. 3.0 needs PostgreSQL 15.
+Back up first, then pull the new image and run `ledgerly migrate`. 3.0 needs PostgreSQL 15 or newer.
 :::
 
 ::linkbutton[Changelog]{href="changelog.md" variant="secondary"}

@@ -24,8 +24,8 @@ uv pip install "dokk[serve,search]"
 :::
 ::::
 
-The `serve` extra adds the dev server, `search` adds the Pagefind index. Both are optional, as is
-`format`, for [`dokk format`](../reference/cli.md#dokk-format).
+The `serve` extra adds the dev server and `search` adds the Pagefind index. Both are optional. The
+`format` extra, for [`dokk format`](../reference/cli.md#dokk-format), is optional too.
 
 ## Create a site
 

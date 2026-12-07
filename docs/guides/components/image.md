@@ -6,8 +6,8 @@ sidebar:
 ---
 
 `::image[Alt text]{src="..."}` shows an image that opens full size in a dialog when clicked.
-Esc, the close button or a click outside closes it. The alt text is required. Optional:
-`caption`, and `width` and `height` to reserve space while the image loads.
+Esc, the close button or a click outside closes it. The alt text is required. `caption` is
+optional. So are `width` and `height`, which reserve space while the image loads.
 
 ```md
 ::image[The Writing pages guide in dokk]{src="img/example.jpg" caption="Click to enlarge."}
@@ -23,6 +23,6 @@ The [Writing pages](../writing.md) guide, in light mode.
 :::
 ```
 
-Like Markdown images, the path is relative to the page, a missing file is reported as a broken
-link, and the image loads only when it scrolls into view. Without JavaScript, clicking opens the
+As with Markdown images, the path is relative to the page and dokk reports a missing file as a
+broken link. The image loads only when it scrolls into view. Without JavaScript, clicking opens the
 image file itself.

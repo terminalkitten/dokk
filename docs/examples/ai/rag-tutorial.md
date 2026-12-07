@@ -10,8 +10,8 @@ The project, data and links on this page are made up, to show what dokk's compon
 does not document dokk itself.
 :::
 
-In this tutorial you build a small app that answers questions about your own Markdown files:
-it finds the relevant passages and asks a model to answer from them only. This is
+In this tutorial you build a small app that answers questions about your own Markdown files.
+It finds the relevant passages and asks a model to answer from them only. This is
 **retrieval-augmented generation**, RAG for short.
 
 ## What you need
@@ -26,7 +26,7 @@ it finds the relevant passages and asks a model to answer from them only. This i
 
 ::install[sentence-transformers]
 
-It brings NumPy along. Then put your settings in `.env`:
+This also installs NumPy. Then put your settings in `.env`:
 
 :::env
 OPENAI_API_KEY=                    # For the answering model.
@@ -68,8 +68,8 @@ def search(question: str, k: int = 4) -> list[str]:
 
 ## Ask the model
 
-The prompt gives the model the passages and tells it to stay within them. Try it: fill in the
-fields and open it in a chat.
+The prompt gives the model the passages and tells it to stay within them. To try it, fill in
+the fields and open it in a chat.
 
 :::prompt[Answer from the passages]{role="user"}
 Answer the question using only the passages below. If they do not contain the answer, say so.

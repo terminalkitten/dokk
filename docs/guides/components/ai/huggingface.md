@@ -6,7 +6,7 @@ sidebar:
 ---
 
 `::huggingface[owner/name]` links a repository on the [Hugging Face Hub](https://huggingface.co).
-The whole card is a link, with the Hugging Face [logo](model.md#logos). `type` is `model` (the
+The whole card is a link and shows the Hugging Face [logo](model.md#logos). `type` is `model` (the
 default), `dataset` or `space`.
 
 ```md
@@ -33,5 +33,5 @@ Cleaned and deduplicated English web data from CommonCrawl.
 : `model`, `dataset` or `space`; it picks the link and the label.
 
 `task`, `params`, `license`, `downloads`, `likes`, `updated`
-: Shown with an icon each, as text, such as `downloads="5.1M"`. Builds never fetch them from the
-  Hub, so they stay what you write.
+: Each is shown as text with an icon, such as `downloads="5.1M"`. Builds never fetch them from
+  the Hub, so they show what you write.

@@ -47,7 +47,7 @@ ignored. `[links]` is the exception: custom templates can read any key from it.
 
 ## Sidebar
 
-Without `[[sidebar]]` the menu follows your folders. Add `[[sidebar]]` tables to choose the
+Without `[[sidebar]]` the sidebar follows your folders. Add `[[sidebar]]` tables to choose the
 order, mix generated folders with hand-picked pages, and add external links:
 
 ```toml
@@ -66,14 +66,14 @@ items = [
 ]
 ```
 
-Each top-level table is a group. Pages are paths inside `content_dir`. Pages you leave out are
-still built; `dokk check` warns about them unless they have `sidebar.hidden: true`.
+Each top-level table is a group. Pages are paths inside `content_dir`. dokk still builds pages
+you leave out. `dokk check` warns about them unless they have `sidebar.hidden: true`.
 
 ## llms.txt
 
 With `[llms] enabled = true`, the build writes [`llms.txt`](https://llmstxt.org): a Markdown
 index of your pages grouped like the sidebar, with descriptions. `llms-full.txt` holds every
-page's Markdown source in one file. Pages with `noindex: true` are left out.
+page's Markdown source in one file. Both files leave out pages with `noindex: true`.
 
 ## Theme
 

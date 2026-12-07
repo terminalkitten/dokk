@@ -10,8 +10,8 @@ The project, data and links on this page are made up, to show what dokk's compon
 does not document dokk itself.
 :::
 
-Every release of Ledgerly, newest first. We follow [semantic versioning](https://semver.org):
-upgrade within a major version without changes.
+Every release of Ledgerly, newest first. We follow [semantic versioning](https://semver.org),
+so upgrades within a major version need no changes on your side.
 
 ## 3.1.0 :badge[Latest] { #v3-1-0 }
 

@@ -5,8 +5,8 @@ sidebar:
   order: 3
 ---
 
-A theme is three choices in `dokk.toml`, the way [Basecoat](https://basecoatui.com/customization/)
-themes: a **style** pack for shape and density, a **base** color for every surface and text color,
+A theme is three choices in `dokk.toml`, as in [Basecoat](https://basecoatui.com/customization/):
+a **style** pack for shape and density, a **base** color for every surface and text color,
 and an optional accent **color** on top.
 
 ```toml title="dokk.toml"
@@ -16,12 +16,12 @@ base = "zinc"
 color = "pink"
 ```
 
-Only the chosen style pack is copied into your site.
+dokk copies only the chosen style pack into your site.
 
 ## Styles
 
-A style pack sets the size of controls, corner radius and spacing. Measured on a default button,
-input and card:
+A style pack sets the size of controls, corner radius and spacing. The table measures a default
+button, input and card:
 
 | Style            | Controls | Corners                  | Feel                        |
 | ---------------- | -------- | ------------------------ | --------------------------- |
@@ -36,8 +36,8 @@ input and card:
 
 ## Base colors
 
-The base sets every token: backgrounds, text, borders, muted surfaces. Each is tuned for light and
-dark mode. Shown: background, foreground, primary, muted and border.
+The base sets every token: backgrounds, text, borders, muted surfaces. Each base has its own light and
+dark values. The swatches show background, foreground, primary, muted and border.
 
 | Base                | Light                                                                                                                                                              | Dark                                                                                                                                                                    |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -93,4 +93,4 @@ To change single colors, override `templates/files/theme.css.jinja` in your site
 `base`, `color` and `vars`, with the final tokens in `vars.light` and `vars.dark`. See
 [Templates and styling](../templates.md).
 
-Colors are from [shadcn/ui](https://ui.shadcn.com/themes) (MIT), as vendored in dokk.
+dokk vendors its colors from [shadcn/ui](https://ui.shadcn.com/themes) (MIT).

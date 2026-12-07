@@ -5,8 +5,8 @@ sidebar:
   order: 7
 ---
 
-A one-line directive (two colons). Variants: `primary` (default), `secondary` and `minimal`.
-External links get an arrow.
+`::linkbutton` is a one-line directive with two colons. The variants are `primary` (default),
+`secondary` and `minimal`. External links get an arrow.
 
 ```md
 ::linkbutton[Get started]{href="../../getting-started/index.md"}

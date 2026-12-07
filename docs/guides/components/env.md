@@ -5,8 +5,8 @@ sidebar:
   order: 11
 ---
 
-`:::env` turns lines written as in a `.env` file into a table: `NAME=default  # description`.
-A variable without a value is required. **Copy .env** copies the lines as written, ready to paste.
+`:::env` turns `.env` lines of the form `NAME=default  # description` into a table. A variable
+without a value is required. **Copy .env** copies the lines as written, ready to paste.
 
 ```md
 :::env

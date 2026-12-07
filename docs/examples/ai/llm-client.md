@@ -30,7 +30,7 @@ Set the key for each provider you use.
 ANTHROPIC_API_KEY=                 # Key for Claude models.
 OPENAI_API_KEY=                    # Key for GPT models.
 QUILL_DEFAULT_MODEL=claude-sonnet  # Used when a call names no model.
-QUILL_TIMEOUT=60                   # Seconds before a request gives up.
+QUILL_TIMEOUT=60                   # Seconds before a request times out.
 QUILL_LOG_LEVEL=warning            # debug, info, warning or error.
 :::
 
@@ -95,7 +95,8 @@ provider's API name.
 ::::
 
 :::note
-Prices and limits change often; quill's docs leave them to each provider's pricing page.
+Prices and limits change often, so quill's docs do not list them. Check each provider's pricing
+page.
 :::
 
 ## Next

@@ -10,7 +10,7 @@ The project, data and links on this page are made up, to show what dokk's compon
 does not document dokk itself.
 :::
 
-**relay** runs a model in a loop: it calls tools until the task is done. This page documents the
+**relay** runs a model in a loop. The model calls tools until the task is done. This page documents the
 tools of a coding agent built with it, and shows one run.
 
 ## Project layout
@@ -30,7 +30,7 @@ tools of a coding agent built with it, and shows one run.
 Each tool is a Python function; relay sends its JSON schema to the model.
 
 :::tool
-Paths outside the repository are refused, and so are files over 1 MB.
+The tool refuses paths outside the repository and files over 1 MB.
 
 ```json
 {
@@ -71,7 +71,7 @@ Paths outside the repository are refused, and so are files over 1 MB.
 :::
 
 :::tip
-The second tool is written in OpenAI's format and the first in Anthropic's: `:::tool` reads both.
+The first tool uses Anthropic's format and the second uses OpenAI's. `:::tool` reads both.
 :::
 
 ## The system prompt

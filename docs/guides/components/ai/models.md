@@ -5,8 +5,8 @@ sidebar:
   order: 2
 ---
 
-Put [model cards](model.md) in `::::models` to compare them in one table. A row is shown when at
-least one model has that value; a missing one shows a dash.
+Put [model cards](model.md) in `::::models` to compare them in one table. The table shows a row
+when at least one model has that value. A missing value shows as a dash.
 
 ```md
 ::::models

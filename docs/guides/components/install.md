@@ -14,8 +14,8 @@ block on the site switches together, and the reader's choice is remembered.
 
 ::install[dokk[search]]
 
-For a development dependency, add `dev="true"`: `uv add --dev` and `poetry add --group dev`;
-pip has no such thing and stays the same.
+For a development dependency, add `dev="true"`. The uv tab then uses `uv add --dev` and the poetry
+tab uses `poetry add --group dev`. pip has no equivalent, so its command stays the same.
 
 ```md
 ::install[pytest]{dev="true"}
