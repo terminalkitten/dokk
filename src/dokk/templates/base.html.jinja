@@ -34,6 +34,7 @@
   {% include 'partials/head.html.jinja' %}
 </head>
 <body>
+  <a class="dk-skip" href="#dk-main">Skip to content</a>
   {{ sidebar_html }}
   <div class="dk-shell">{# must be the element right after .sidebar #}
     <script>
@@ -62,7 +63,7 @@
     </script>
     {% include 'partials/header.html.jinja' %}
     <div class="dk-content">
-      <main class="dk-main" data-pagefind-body>
+      <main id="dk-main" class="dk-main" tabindex="-1" data-pagefind-body>
         {% block main %}{% endblock %}
       </main>
       {# Always reserve the TOC column so the content does not jump between pages. #}

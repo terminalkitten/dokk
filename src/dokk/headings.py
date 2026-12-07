@@ -43,13 +43,21 @@ def _take_attrs(state: StateCore) -> None:
 
 def _apply_ids(state: StateCore) -> None:
     for i, token in enumerate(state.tokens):
-        custom = token.meta.get("custom_id") if token.type == "heading_open" else None
-        if not custom:
+        if token.type != "heading_open":
             continue
-        token.attrSet("id", custom)
+        custom = token.meta.get("custom_id")
+        if custom:
+            token.attrSet("id", custom)
+        text = []
         for child in state.tokens[i + 1].children or []:  # the permalink the anchors plugin added
             if child.type == "link_open" and child.attrGet("class") == "header-anchor":
-                child.attrSet("href", f"#{custom}")
+                if custom:
+                    child.attrSet("href", f"#{custom}")
+                # Screen readers would say "number sign"; name the section instead.
+                child.attrSet("aria-label", f"Link to section: {''.join(text).strip()}")
+                break
+            if child.type in ("text", "code_inline"):
+                text.append(child.content)
 
 
 def heading_attrs_plugin(md: MarkdownIt) -> None:

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from dokk.markdown import Renderer, TocItem, _truncate, highlight_code, pygments_css
+from dokk.markdown import Renderer, TocItem, _truncate, highlight_code, make_md, pygments_css
 from dokk.render import base_env
 
 GOLDEN = Path(__file__).parent / "golden"
@@ -99,7 +99,8 @@ def test_toc_and_permalinks(content: Path) -> None:
         TocItem(3, "two", "Two"),
         TocItem(2, "one-code-em-1", "One code em"),
     ]
-    assert '<a class="header-anchor" href="#two">#</a>' in result.html
+    anchor = '<a class="header-anchor" href="#two" aria-label="Link to section: Two">#</a>'
+    assert anchor in result.html
     assert "<h1>Title</h1>" in result.html  # H1 gets no id or permalink
 
 
@@ -162,3 +163,8 @@ def test_images_load_lazily(content: Path) -> None:
 def test_query_on_a_page_link_is_kept(content: Path) -> None:
     result = _renderer(content).render("[a](intro.md?tab=uv#top)", Path("guides/index.md"))
     assert _hrefs(result.html) == ["/guides/intro/?tab=uv#top"] and not result.broken
+
+
+def test_footnote_back_link_has_a_name() -> None:
+    html = make_md().render("Text[^1]\n\n[^1]: Note.")
+    assert 'class="footnote-backref" aria-label="Back to text"' in html

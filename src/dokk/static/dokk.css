@@ -9,6 +9,42 @@ html {
   scrollbar-gutter: stable; /* no sideways jump between short and long pages */
 }
 
+/* Respect reduced motion; Basecoat has no rule of its own. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen reader only: the live region in dokk.js */
+.dk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.dk-skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 0 0 2px var(--ring);
+  transform: translateY(-200%);
+}
+.dk-skip:focus { transform: none; }
+.dk-main:focus { outline: none; } /* the skip link's target, not a control */
+
 /* Set by an inline script until the page has loaded; see base.html.jinja. */
 .dk-preload *, .dk-preload *::before, .dk-preload *::after { transition: none !important; }
 
@@ -195,7 +231,8 @@ html.dark .dk-icon-moon { display: none; }
 .dk-code { position: relative; }
 .dk-code pre { margin: 0; }
 .dk-copy { position: absolute; top: 0.5rem; right: 0.5rem; opacity: 0; transition: opacity 0.15s; }
-.dk-code:hover .dk-copy, .dk-copy:focus-visible { opacity: 1; }
+.dk-code:hover .dk-copy, .dk-code:focus-within .dk-copy { opacity: 1; }
+@media (hover: none) { .dk-copy { opacity: 1; } } /* touch: no hover to reveal it */
 
 /* Callouts follow Basecoat's alert: note and tip are the default alert, danger is the
    destructive variant, caution uses Basecoat's amber "custom colors" example. */
@@ -224,6 +261,9 @@ html.dark .dk-callout[data-callout="caution"] {
 .dk-card:has(.dk-card-link):hover { background: var(--accent); }
 .dk-prose .dk-card-link { color: inherit; text-decoration: none; }
 .dk-card-link::after { content: ""; position: absolute; inset: 0; } /* whole card is clickable */
+/* ...so the whole card shows the focus ring */
+:is(.dk-card, .dk-hf):has(:is(.dk-card-link, .dk-hf-link):focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+:is(.dk-card-link, .dk-hf-link):focus-visible { outline: none; }
 .dk-prose .dk-card section > :last-child { margin-bottom: 0; }
 
 /* AI components: :::model, ::huggingface and :::prompt, all Basecoat cards */

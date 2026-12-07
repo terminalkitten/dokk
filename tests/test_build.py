@@ -146,6 +146,12 @@ def test_heading_ids_do_not_clash_with_layout(example: Path) -> None:
     assert len(ids) == len(set(ids))
 
 
+def test_skip_link_targets_main(example: Path) -> None:
+    html = (build(example, search=False).out_dir / "index.html").read_text(encoding="utf-8")
+    assert '<a class="dk-skip" href="#dk-main">' in html
+    assert '<main id="dk-main"' in html
+
+
 def test_build_is_deterministic(example: Path, tmp_path: Path) -> None:
     def digest() -> dict[str, str]:
         out = build(example, search=False).out_dir

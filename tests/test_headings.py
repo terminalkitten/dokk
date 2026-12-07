@@ -29,7 +29,7 @@ def test_heading_attributes(tmp_path: Path) -> None:
         "## Braces {here}\n"
     )
     result = Renderer({}, tmp_path, "", base_env()).render(body, Path("p.md"))
-    assert '<h2 id="alternatives">Alternatives <a class="header-anchor" href="#alternatives">' in (
+    assert '<h2 id="alternatives">Alternatives <a class="header-anchor" href="#alternatives"' in (
         result.html
     )
     assert '<h2 data-x="1 2" class="big" id="plain">Plain <a' in result.html

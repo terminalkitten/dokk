@@ -19,6 +19,7 @@ from mdit_py_plugins.anchors import anchors_plugin
 from mdit_py_plugins.attrs import attrs_plugin
 from mdit_py_plugins.deflist import deflist_plugin
 from mdit_py_plugins.footnote import footnote_plugin
+from mdit_py_plugins.footnote.index import render_footnote_anchor
 from mdit_py_plugins.tasklists import tasklists_plugin
 from pygments import highlight
 from pygments.formatters.html import HtmlFormatter
@@ -117,6 +118,13 @@ def _table_close(self: Any, tokens: Sequence[Token], idx: int, options: Any, env
     return self.renderToken(tokens, idx, options, env) + "</div>"
 
 
+def _footnote_anchor(self: Any, tokens: Sequence[Token], idx: int, options: Any, env: Any) -> str:
+    # Screen readers would read the bare arrow; say where it goes.
+    html = render_footnote_anchor(self, tokens, idx, options, env)
+    label = 'class="footnote-backref" aria-label="Back to text"'
+    return html.replace('class="footnote-backref"', label)
+
+
 def make_md() -> MarkdownIt:
     md = (
         MarkdownIt("commonmark", {"html": True, "typographer": True})
@@ -132,6 +140,7 @@ def make_md() -> MarkdownIt:
     md.add_render_rule("fence", _fence)
     md.add_render_rule("table_open", _table_open)
     md.add_render_rule("table_close", _table_close)
+    md.add_render_rule("footnote_anchor", _footnote_anchor)
     return md
 
 

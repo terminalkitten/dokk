@@ -1,4 +1,13 @@
 (() => {
+  // One polite live region: screen readers hear "Copied", result counts and the like.
+  const status = Object.assign(document.createElement("div"), { className: "dk-sr-only" });
+  status.setAttribute("role", "status");
+  document.body.append(status);
+  const announce = (text) => {
+    status.textContent = "";
+    setTimeout(() => (status.textContent = text), 50); // a change, even when the text repeats
+  };
+
   // A button with a <span> label that copies text() and says so for a moment.
   function copyButton(btn, text) {
     const label = btn.querySelector("span");
@@ -10,6 +19,7 @@
       } catch {
         label.textContent = "Failed";
       }
+      announce(label.textContent);
       setTimeout(() => (label.textContent = original), 1500);
     });
   }
@@ -56,6 +66,7 @@
     btn.dataset.variant = "outline";
     btn.dataset.size = "xs";
     btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy code");
     btn.onclick = async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
@@ -63,6 +74,7 @@
       } catch {
         btn.textContent = "Failed";
       }
+      announce(btn.textContent);
       setTimeout(() => (btn.textContent = "Copy"), 1500);
     };
     wrap.append(btn);
@@ -116,13 +128,22 @@
       const search = await (await load()).debouncedSearch(query, {}, 150);
       if (search === null) return; // superseded by a newer keystroke
       render(query ? await Promise.all(search.results.slice(0, 8).map((r) => r.data())) : [], query);
+      if (query) {
+        const n = search.results.length;
+        announce(n ? `${n} result${n === 1 ? "" : "s"}` : "No results found.");
+      }
     });
     const open = () => {
       if (!dlg.open) dlg.showModal();
       input.focus();
       load();
     };
-    for (const b of document.querySelectorAll("[data-dk-search]")) b.addEventListener("click", open);
+    for (const b of document.querySelectorAll("[data-dk-search]")) {
+      b.addEventListener("click", (e) => {
+        e.preventDefault(); // the 404 page's "search the docs" is a link
+        open();
+      });
+    }
     if (!/Mac|iPhone|iPad/.test(navigator.platform)) {
       for (const k of document.querySelectorAll(".dk-search-kbd")) k.textContent = "Ctrl K";
     }
@@ -147,6 +168,7 @@
         if (!res.ok) throw new Error(res.status);
         await navigator.clipboard.writeText(await res.text());
         btn.querySelector("svg").outerHTML = check;
+        announce("Page copied as Markdown");
         setTimeout(() => (btn.querySelector("svg").outerHTML = original), 1200);
       } catch {
         window.open(url, "_blank", "noopener"); // no clipboard: show the Markdown instead
@@ -189,10 +211,18 @@
   });
 
   // Remember whether the sidebar is collapsed (desktop only: on phones it is an overlay that
-  // starts closed). base.html.jinja restores it before the first paint.
+  // starts closed). base.html.jinja restores it before the first paint. The menu button's
+  // aria-expanded follows it.
   const sidebar = document.getElementById("dk-sidebar");
   if (sidebar) {
+    const expanded = () => {
+      for (const b of document.querySelectorAll('[aria-controls="dk-sidebar"]')) {
+        b.setAttribute("aria-expanded", String(sidebar.getAttribute("aria-hidden") !== "true"));
+      }
+    };
+    expanded();
     new MutationObserver(() => {
+      expanded();
       if (innerWidth < (parseInt(sidebar.dataset.breakpoint) || 768)) return;
       try {
         localStorage.setItem("dk-sidebar", sidebar.getAttribute("aria-hidden") === "true" ? "closed" : "open");
